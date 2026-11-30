@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getCategories, getPublishedPosts } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Regenerated at most once an hour instead of on every request.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.BETTER_AUTH_URL ?? "https://autocleaningkit.com";

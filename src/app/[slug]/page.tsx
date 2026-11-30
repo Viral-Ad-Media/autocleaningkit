@@ -9,7 +9,14 @@ import { PostCard } from "@/components/post-card";
 import { formatDate } from "@/lib/format";
 import { getCategory, getPublishedPost, getPublishedPosts } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
+
+// Nothing is built ahead of time, so the build never needs the database: each page is
+// rendered on its first visit, then cached (see revalidate above).
+export function generateStaticParams() {
+  return [];
+}
 
 // WordPress served posts and category archives from the same top-level URLs
 // (/best-polishing-machines-2026/, /exterior/), so this route handles both.
