@@ -6,7 +6,8 @@ import { Statement } from "@/components/statement";
 import seed from "@/content/seed.json";
 import { getCategories, getPublishedPosts, getStats } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
 
 // One real product from each area of the car, shot on white, for the category cards.
 const categoryPictures: Record<string, { src: string; alt: string }> = {
