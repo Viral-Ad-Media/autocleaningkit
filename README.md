@@ -46,3 +46,9 @@ Sign in at `/sign-in`, then edit posts at `/admin`.
 2. Import the repo in Vercel and set `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` (`https://autocleaningkit.com`).
 3. Run `npm run db:migrate && npm run db:seed` once against the Neon database, then `npm run create-admin`.
 4. Point the domain at Vercel and retire the old WordPress hosting.
+
+## Automation API
+
+`/api/automation` is a small JSON API for scheduled jobs: list and read articles, add affiliate products, update an article body, save a new draft, and refresh cached pages. It is off until `AUTOMATION_TOKEN` is set (32+ characters, `openssl rand -hex 32`); callers send `Authorization: Bearer <token>`.
+
+It never publishes, unpublishes, deletes or renames anything. Body updates return the previous body, and a body more than 40% shorter than the current one is refused unless `allowShrink` is sent. The routes are listed at the top of `src/lib/automation/handler.ts`, which is the same file in every site in the network; `src/lib/automation/site.ts` holds what is specific to this site.
