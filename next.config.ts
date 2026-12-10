@@ -11,6 +11,11 @@ const renamed: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  images: {
+    // Vercel bills each generated image variant. Keep a variant for 31 days once it has
+    // been made. The default is far shorter, so the same images were regenerated all month.
+    minimumCacheTTL: 2678400,
+  },
   turbopack: {
     rules: {
       "*.css": {
