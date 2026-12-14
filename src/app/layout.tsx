@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -19,7 +20,7 @@ const text = Figtree({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "https://autocleaningkit.com"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Auto Cleaning Kit: Car Detailing Guides & Product Reviews", template: "%s | Auto Cleaning Kit" },
   description:
     "Honest guides to car cleaning kits, polishers, interior cleaners and detailing tools, so you can detail your car at home.",
