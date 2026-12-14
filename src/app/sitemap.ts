@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 import { getCategories, getPublishedPosts } from "@/lib/queries";
 
@@ -5,7 +6,7 @@ import { getCategories, getPublishedPosts } from "@/lib/queries";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.BETTER_AUTH_URL ?? "https://autocleaningkit.com";
+  const base = SITE_URL;
   const [posts, categories] = await Promise.all([getPublishedPosts(), getCategories()]);
   return [
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
